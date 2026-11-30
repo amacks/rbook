@@ -19,18 +19,15 @@
  */
 
 /* the version of rbook  */
-define("RBOOK_VERSION", "2.4");
-require_once('DB.php');
+define("RBOOK_VERSION", "3.0");
+require_once(dirname(__FILE__) . '/vendor/autoload.php');
+require_once(dirname(__FILE__) . '/helpers/db.php');
 require_once(dirname(__FILE__) . '/helpers/resources.php');
-require_once(dirname(__FILE__) . '/extlib/Smarty/Smarty.class.php');
-require_once(dirname(__FILE__) . '/extlib/Smarty/internals/core.write_file.php');
+require_once(dirname(__FILE__) . '/helpers/skin_resource.php');
 require_once(dirname(__FILE__) . '/config.php');
 define("ROOT_DIRECTORY", dirname(__FILE__));
-$version_breakdown = explode(".", phpversion());
-if($version_breakdown[0] > 4) {
-  define("MUA_ENABLED", true);
-  require_once(dirname(__FILE__) . '/extlib/MobileUserAgent.php');
-}
+define("MUA_ENABLED", true);
+require_once(dirname(__FILE__) . '/extlib/MobileUserAgent.php');
 if(!defined("SKIN")) {
   define("SKIN", "default");
 }
@@ -58,7 +55,7 @@ require_once(dirname(__FILE__) . '/classes/user.php');
 require_once(dirname(__FILE__) . '/classes/category.php');
 require_once(dirname(__FILE__) . '/classes/image.php');
 require_once(dirname(__FILE__) . '/classes/recipe.php');
-require_once(dirname(__FILE__) . '/classes/guestbook.php');
+/*require_once(dirname(__FILE__) . '/classes/guestbook.php');*/
 require_once(dirname(__FILE__) . '/classes/ingredient.php');
 require_once(dirname(__FILE__) . '/classes/ingredientset.php');
 require_once(dirname(__FILE__) . '/classes/search_result.php');
